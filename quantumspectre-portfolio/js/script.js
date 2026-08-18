@@ -1,0 +1,10 @@
+const header=document.getElementById('header'),menu=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',open)});
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+const sections=[...document.querySelectorAll('main section[id]')],nav=[...document.querySelectorAll('#navLinks a')];
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',scrollY>20);let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-180)current=s.id});nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))},{passive:true});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+const glow=document.querySelector('.cursor-glow');document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));
